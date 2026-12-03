@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Learn chess one little quest at a time. Play 57 rounds across 14 mini-games for young chess learners.">
+  <title>Ajedrez Sprouts</title>
+  <link rel="icon" href="assets/sprout.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="chess.js" defer></script>
+  <script src="quests.js" defer></script>
+  <script src="narration.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="Ajedrez Sprouts home">
+        <span class="brand-icon chess" aria-hidden="true">♞</span>
+        <span><span lang="es">Ajedrez</span><span class="brand-accent"> Sprouts</span></span>
+      </a>
+      <div class="top-actions">
+        <div class="star-count" aria-label="Stars earned"><span class="star-shape" aria-hidden="true"></span><strong id="stars">0</strong><span class="stars-text">stars</span></div>
+        <button type="button" class="top-button" id="parent-open"><span class="icon icon-book" aria-hidden="true"></span><span>Grown-up guide</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Small moves.<br><em>Big adventures.</em></h1>
+        <p>Learn chess one little quest at a time.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <nav class="levels" id="levels" aria-label="Choose a chess level"></nav>
+
+    <div class="workspace">
+      <aside class="quest-panel" aria-labelledby="quest-list-title">
+        <div class="quest-heading">
+          <h2 id="quest-list-title">Your quests</h2>
+          <span id="quest-progress"></span>
+        </div>
+        <nav id="quests" class="quests" aria-label="Quests for this level"></nav>
+      </aside>
+
+      <section class="game-card" aria-labelledby="game-title">
+        <header class="game-heading">
+          <div class="game-title-group">
+            <span id="game-icon" class="tile-icon chess" aria-hidden="true"></span>
+            <h2 id="game-title" tabindex="-1"></h2>
+          </div>
+          <div id="rounds" class="rounds" aria-label="Quest rounds"></div>
+        </header>
+
+        <div class="game-layout">
+          <div class="game-board-column">
+            <div class="board-frame">
+              <div class="rank-labels" aria-hidden="true"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+              <div class="board" id="board" role="group" aria-label="Chessboard" aria-describedby="mission-goal"></div>
+              <div class="file-labels" aria-hidden="true"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+            </div>
+          </div>
+
+          <div class="game-instructions">
+            <div class="mission" id="mission">
+              <div class="mission-heading">
+                <span class="mission-icon" aria-hidden="true"><span class="star-shape"></span></span>
+                <h3 id="mission-title">Your mission</h3>
+              </div>
+              <p id="mission-goal"></p>
+              <button type="button" id="read-aloud" class="listen"><span class="icon icon-sound" aria-hidden="true"></span>Read aloud</button>
+            </div>
+            <div class="piece-rule">
+              <h3>Remember</h3>
+              <p id="game-rule"></p>
+            </div>
+            <div class="status" id="status" role="status" aria-live="polite" hidden></div>
+            <div class="game-actions">
+              <button type="button" id="hint" class="button button-hint"><span class="icon icon-bulb" aria-hidden="true"></span>Get a hint</button>
+              <button type="button" id="restart" class="button button-reset"><span class="icon icon-reset" aria-hidden="true">↻</span>Restart</button>
+            </div>
+            <div class="advance" id="advance" hidden>
+              <button type="button" class="button button-primary" id="next"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span>Progress saved in this browser.</span>
+      <button type="button" class="footer-button" id="sound" aria-pressed="false"><span class="icon icon-sound" aria-hidden="true"></span><span>Sounds off</span></button>
+    </footer>
+  </main>
+
+  <dialog class="dialog" id="parents" aria-labelledby="parent-title">
+    <div class="dialog-head"><h2 id="parent-title">Grown-up guide</h2><button type="button" class="close" id="parent-close" aria-label="Close guide">×</button></div>
+    <p>Start at any age tab. If your child is new to chess, start with <strong>First Moves</strong> and move on when the pieces feel familiar.</p>
+    <dl class="guide-levels">
+      <div><dt>First Moves</dt><dd>Play one piece at a time. Try tracing a rook’s straight line or a knight’s L with your finger before tapping.</dd></div>
+      <div><dt>Clever Moves</dt><dd>Ask “What could take your piece back?” Let your child try their idea and explain what happened.</dd></div>
+      <div><dt>Castle Challenge</dt><dd>Pause before a move and ask “What can the other side do next?” Try replaying a favorite position on a real board.</dd></div>
+    </dl>
+    <h3>How the quests were designed</h3>
+    <p>The boards use few pieces, one goal at a time, and optional hints. Age tabs are suggested starting points. Stars mark completed rounds, and progress is stored in this browser.</p>
+    <p class="guide-links"><a href="https://www.stappenmethode.nl/en/material/step1/opstapje-1" target="_blank" rel="noopener">Steps Method</a><a href="https://eys.fide.com/en/l1a1.php" target="_blank" rel="noopener">FIDE Early Years Skills</a><a href="https://pubmed.ncbi.nlm.nih.gov/35018635/" target="_blank" rel="noopener">Guided-play review</a></p>
+  </dialog>
+
+  <dialog class="dialog promotion-dialog" id="promotion" aria-labelledby="promotion-title">
+    <div class="dialog-head"><h2 id="promotion-title">Pick a new piece!</h2><button type="button" class="close" id="promotion-close" aria-label="Cancel promotion">×</button></div>
+    <p>Your pawn reached the far edge.</p>
+    <div id="promotion-choices" class="promotion-choices"></div>
+  </dialog>
+</body>
+</html>
