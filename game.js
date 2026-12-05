@@ -318,7 +318,11 @@
     drawBoard();
     controlState();
     save();
-    if (focusTarget) document.querySelector(focusTarget)?.focus({ preventScroll: true });
+    const target = focusTarget && document.querySelector(focusTarget);
+    if (target) {
+      target.focus({ preventScroll: true });
+      if (target.id === 'game-title') target.scrollIntoView({ block: 'nearest' });
+    }
   }
 
   function finish(won, detail) {
@@ -525,7 +529,6 @@
     questIndex = Number(button.dataset.quest);
     roundIndex = firstRound(quest());
     start({ focusTarget: '#game-title' });
-    if (window.matchMedia('(max-width: 810px)').matches) $('game-title').scrollIntoView({ block: 'nearest' });
   });
   $('rounds').addEventListener('click', event => {
     const button = event.target.closest('[data-round]');
