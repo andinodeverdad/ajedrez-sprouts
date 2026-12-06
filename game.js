@@ -39,6 +39,7 @@
   let hints;
   let result;
   let turn;
+  let turnsRemaining;
   let lastMove;
   const level = () => Trails[levelIndex];
   const quest = () => level().quests[questIndex];
@@ -181,11 +182,12 @@
       const button = make('button', 'level');
       button.dataset.level = index;
       if (levelIndex === index) button.setAttribute('aria-current', 'true');
-      const age = make('span', 'age');
-      age.append(make('small', '', 'Age'), document.createTextNode(String(item.age)));
+      const label = 'Level ' + (index + 1);
+      const badge = make('span', 'level-number', label);
+      button.setAttribute('aria-label', label + ', ' + item.name);
       const copy = make('span', 'level-copy');
       copy.append(make('span', 'level-name', item.name), make('span', 'level-desc', item.description));
-      button.append(age, copy);
+      button.append(badge, copy);
       return button;
     }));
   }
@@ -251,7 +253,7 @@
         button.append(decorative('piece chess ' + (white ? 'white' : 'black'), Chess.glyphs[token[1]]));
         description.push((white ? 'white ' : 'dark ') + Chess.names[token[1]]);
       }
-      if (lastMove?.to === square && quest().kind === 'race') button.classList.add('last-move');
+      if (lastMove?.to === square) button.classList.add('last-move');
       if (legal.has(square)) {
         if (!target || !stars) button.append(decorative(token ? 'capture-dot' : 'move-dot'));
         description.push('legal move');
@@ -303,6 +305,7 @@
     hints = null;
     result = null;
     turn = 'w';
+    turnsRemaining = quest().turns ?? 1;
     lastMove = null;
     memories.set(levelIndex, { questIndex, roundIndex });
     const game = quest();
@@ -366,6 +369,24 @@
     drawBoard();
   }
 
+  function playReply(move, reply) {
+    turnsRemaining--;
+    selected = null;
+    lastMove = move;
+    turn = 'b';
+    status('Dark pieces are moving…');
+    controlState();
+    drawBoard();
+    timer = setTimeout(() => {
+      board = Chess.moveOn(board, reply);
+      lastMove = reply;
+      turn = 'w';
+      status('Your turn.', 'Find the finishing move.');
+      controlState();
+      drawBoard();
+    }, 350);
+  }
+
   function applyMove(move) {
     $('promotion').close();
     pendingPromotion = [];
@@ -404,9 +425,11 @@
       drawBoard(true);
       return;
     }
-    if (QuestRules.solves(game, task, board, move)) {
+    const plan = QuestRules.plan(game, task, board, move, turnsRemaining);
+    if (plan) {
       board = Chess.moveOn(board, move);
-      finish(true, task.success);
+      if (plan.reply) playReply(move, plan.reply);
+      else finish(true, task.success);
       return;
     }
     const feedback = {
@@ -414,10 +437,18 @@
       guard: 'After the move, your piece needs to be able to reach the marked square.',
       escape: task.mustCapture ? 'Use the piece named in the mission to capture the attacker.' : 'Try using the piece named in the mission.',
       fork: 'Try to attack both marked pieces from the same square.',
+      pin: 'Line up your piece, the marked piece, and its king.',
+      skewer: 'Give check along a line that continues to the other marked piece.',
+      discover: 'Move the named piece so a teammate can give the check.',
+      breakthrough: 'Look for a path to promote safely within the moves you have left.',
+      stalemate: 'Cover every escape square while keeping the dark king out of check.',
       mate: 'The dark king can still get to safety, or it’s out of check.',
       promote: task.check ? 'Try a new piece that attacks the dark king right away.' : 'Move your pawn to the far edge.',
     };
-    status('Try another move.', feedback[game.kind] || 'Look for a piece to capture.', 'try');
+    const note = turnsRemaining > 1 && game.kind === 'mate'
+      ? 'The dark king can escape your plan. Look for a stronger first move.'
+      : feedback[game.kind];
+    status('Try another move.', note || 'Look for a piece to capture.', 'try');
     drawBoard(true);
   }
 
@@ -482,10 +513,13 @@
       move = Chess.raceHint(board);
       if (lastMove) detail = 'Try the green square. Look for a pawn with room to move.';
     } else {
-      const exact = round().answer[0];
-      const solve = candidate => QuestRules.solves(game, round(), board, candidate);
-      const possible = Chess.legalMoves(board, 'w', round().start).filter(solve);
-      move = possible.find(candidate => candidate.from + candidate.to + (candidate.promotion || '') === exact) || possible[0];
+      const afterReply = game.turns && turnsRemaining < game.turns;
+      const exact = afterReply ? '' : round().answer[0];
+      const possible = Chess.legalMoves(board, 'w', afterReply ? undefined : round().start);
+      const solves = candidate => QuestRules.plan(game, round(), board, candidate, turnsRemaining);
+      move = possible.find(candidate => candidate.from + candidate.to + (candidate.promotion || '') === exact && solves(candidate))
+        || possible.find(solves);
+      if (afterReply) detail = 'One move left. Try the green square.';
     }
     if (move) selected = move.from;
     hints = move;

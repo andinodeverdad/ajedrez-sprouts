@@ -2,7 +2,7 @@
 
 globalThis.Trails = [
   {
-    age: 6, name: 'First Moves', description: 'Get to know the pieces',
+    name: 'First Moves', description: 'Get to know the pieces',
     quests: [
       {
         id: 'rook', name: 'Rook Rally', skill: 'Go straight in any direction', piece: 'r', theme: 'lavender', kind: 'trail',
@@ -66,7 +66,7 @@ globalThis.Trails = [
     ],
   },
   {
-    age: 7, name: 'Clever Moves', description: 'Capture, protect, and escape',
+    name: 'Clever Moves', description: 'Capture, protect, and escape',
     quests: [
       {
         id: 'capture', name: 'Capture Quest', skill: 'Land on a dark piece', piece: 'b', theme: 'lavender', kind: 'capture',
@@ -112,7 +112,7 @@ globalThis.Trails = [
     ],
   },
   {
-    age: 8, name: 'Castle Challenge', description: 'Plan one move ahead',
+    name: 'Castle Challenge', description: 'Plan one move ahead',
     quests: [
       {
         id: 'fork', name: 'Fork Finder', skill: 'Attack two pieces at once', piece: 'n', theme: 'lavender', kind: 'fork',
@@ -157,6 +157,70 @@ globalThis.Trails = [
       },
     ],
   },
+  {
+    name: 'Tactical Tricks', description: 'Set pins, skewers, and surprise checks',
+    quests: [
+      {
+        id: 'pin', name: 'Pin Patrol', skill: 'Hold a piece in front of its king', piece: 'b', theme: 'rose', kind: 'pin',
+        rule: 'A piece pinned to its king has to stay in the line of attack. Leaving the line would put its king in check.',
+        rounds: [
+          { board: 'wka1 wra2 bne6 bke8', start: 'a2', targets: ['e6', 'e8'], goal: 'Use your rook to pin the marked knight to its king.', hint: 'Slide your rook into the same column as both dark pieces.', success: 'The knight has to stay put. A jump would expose its king to your rook.', answer: ['a2e2'] },
+          { board: 'wkh1 wba4 bne4 bkg6', start: 'a4', targets: ['e4', 'g6'], goal: 'Use your bishop to pin the knight along a diagonal.', hint: 'Look for a diagonal from the dark king through the knight. Your bishop can enter it from below.', success: 'The knight is pinned to its king along your bishop’s diagonal.', answer: ['a4c2'] },
+          { board: 'wka1 wqf2 bbd6 bkd8', start: 'f2', targets: ['d6', 'd8'], goal: 'Pin the marked bishop with your queen.', hint: 'Line up the queen, the bishop, and the dark king in the same column.', success: 'Moving the bishop off that line would expose the dark king to your queen.', answer: ['f2d2'] },
+        ],
+      },
+      {
+        id: 'skewer', name: 'Skewer Search', skill: 'Give check with a piece behind the king', piece: 'r', theme: 'gold', kind: 'skewer',
+        rule: 'A skewer lines up two pieces. You attack the king first, and when it moves away you can reach the piece behind it.',
+        rounds: [
+          { board: 'wka1 wra2 bkd6 bqd8', start: 'a2', targets: ['d6', 'd8'], goal: 'Give check with your rook so the queen is behind the king.', hint: 'Slide to the column with the king and queen. Look along it from the bottom.', success: 'When the king moves away, the queen is in the rook’s path.', answer: ['a2d2'] },
+          { board: 'wkh1 wba4 bke4 brg6', start: 'a4', targets: ['e4', 'g6'], goal: 'Skewer the king and rook with your bishop.', hint: 'Reach the diagonal that goes through both marked pieces.', success: 'Your bishop checks first. The rook sits behind the king on the same diagonal.', answer: ['a4c2'] },
+          { board: 'wka1 wqc1 bke5 bnf6', start: 'c1', targets: ['e5', 'f6'], goal: 'Use your queen to skewer the marked king and knight.', hint: 'Slide up the column to the diagonal that points through the king and knight.', success: 'Your queen gives check along the diagonal. The knight is next on that line.', answer: ['c1c3'] },
+        ],
+      },
+      {
+        id: 'discover', name: 'Surprise Check', skill: 'Move a piece to open a teammate’s line', piece: 'n', theme: 'sky', kind: 'discover',
+        rule: 'In a discovered check, one of your pieces moves aside and lets a teammate give check.',
+        rounds: [
+          { board: 'wka1 wre1 wne4 bke8', start: 'e4', line: 'e1', goal: 'Move the knight to uncover the rook’s check.', hint: 'The rook and king are in the same column. Jump the knight out of their way.', success: 'Your knight moved aside, and the rook’s line reached the king.', answer: ['e4c5'] },
+          { board: 'wka1 wbb2 wpd4 bkg7', start: 'd4', line: 'b2', goal: 'Use a pawn move to uncover the bishop’s check.', hint: 'Trace the diagonal from the bishop to the king. Move the pawn off that diagonal.', success: 'Your pawn cleared the diagonal for the bishop.', answer: ['d4d5'] },
+          { board: 'wkh1 wqb4 wbc4 bkf4', start: 'c4', line: 'b4', goal: 'Let your queen give check by moving the bishop aside.', hint: 'The queen’s path to the king runs straight across the row.', success: 'The bishop stepped aside, opening the queen’s line to the king.', answer: ['c4d5'] },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'Endgame Explorer', description: 'Play two-move plans and spot draws',
+    quests: [
+      {
+        id: 'breakthrough', name: 'Pawn Breakthrough', skill: 'Plan a safe promotion in two turns', piece: 'p', theme: 'mint', kind: 'breakthrough', turns: 2,
+        rule: 'Find a path to promotion before the dark king can stop you. You have two white moves, with a dark move in between.',
+        rounds: [
+          { board: 'wkf6 wpe6 bkg8', start: 'e6', goal: 'Move your pawn twice and promote it safely.', hint: 'Your king guards the path. Take the first step with the pawn.', success: 'Your pawn reached the last row safely and became a new piece.', answer: ['e6e7'] },
+          { board: 'wke5 wpg6 bpg7 bph7 bka8', start: 'g6', goal: 'Take the pawn on the outside column, then promote safely.', hint: 'The dark pawn straight ahead blocks the way. Capture diagonally to the right.', success: 'The diagonal capture opened a clear path to promotion.', answer: ['g6h7'] },
+          { board: 'wkh4 wpa6 wpf6 bkg8', start: 'a6', goal: 'Choose the pawn that can promote safely in two turns.', hint: 'The dark king can reach one of your pawns. Push the one that is farther away.', success: 'Your pawn was out of the dark king’s reach and made it to the last row.', answer: ['a6a7'] },
+        ],
+      },
+      {
+        id: 'stalemate', name: 'Stalemate Spotter', skill: 'Find a draw with no legal moves', piece: 'k', theme: 'lavender', kind: 'stalemate',
+        rule: 'Stalemate is a draw. The player to move has no legal moves, and their king is safe from check.',
+        rounds: [
+          { board: 'wkf7 wqg4 bkh8', start: 'g4', goal: 'Make a stalemate with your queen in one move.', hint: 'Cover the king’s nearby squares. Leave the king’s own square safe.', success: 'The dark king has nowhere to go and is out of check. That is stalemate.', answer: ['g4g6'] },
+          { board: 'wkb6 wre7 bka8', start: 'e7', goal: 'Use your rook to stalemate the dark king in the corner.', hint: 'Your king covers the lower escape squares. Use the rook to cover the square beside the dark king.', success: 'Your rook closed the last escape square while the king stayed out of check.', answer: ['e7b7'] },
+          { board: 'wkc6 wqe3 bka8 bpa7 wpa6', start: 'e3', goal: 'Make a stalemate. Check that both dark pieces have zero moves.', hint: 'The pawns block each other. Use your queen to cover the squares beside the dark king.', success: 'The pawn is blocked, and the king has no safe move. The position is a draw.', answer: ['e3b3'] },
+        ],
+      },
+      {
+        id: 'mate-two', name: 'Mate in Two', skill: 'Force checkmate in two turns', piece: 'q', theme: 'peach', kind: 'mate', turns: 2,
+        rule: 'Plan a first move that lets you give checkmate on your next turn, wherever the dark king goes.',
+        rounds: [
+          { board: 'wkg1 wra3 wrb2 bkh8', start: 'a3', goal: 'Use your two rooks to force a ladder checkmate in two turns.', hint: 'Use one rook to take away the row below the dark king. Save the other rook for the check.', success: 'One rook covered the escape row and the other delivered checkmate.', answer: ['a3a7'] },
+          { board: 'wkc6 wrd3 bka7', start: 'd3', goal: 'Force checkmate in two turns with a rook and king.', hint: 'Use the rook to take away the top row. Your king already covers squares to the right.', success: 'Your king covered the escape squares while the rook gave checkmate.', answer: ['d3d8'] },
+          { board: 'wkf6 wqb3 bkh7', start: 'b3', goal: 'Force checkmate in two turns with your queen and king.', hint: 'Slide the queen up to the dark king’s row. Plan a different mate if it escapes down.', success: 'Your plan left you a checkmate even after the dark king moved.', answer: ['b3b7'] },
+        ],
+      },
+    ],
+  },
 ];
 
 globalThis.QuestRules = (() => {
@@ -169,7 +233,24 @@ globalThis.QuestRules = (() => {
       case 'guard': return Chess.attacks(next, move.to, round.target);
       case 'escape': return type === (round.mustUse || 'k') && (!round.mustCapture || Boolean(move.captured));
       case 'fork': return round.targets.every(target => next[target]?.[0] === 'b' && Chess.attacks(next, move.to, target));
+      case 'pin': {
+        const [pinned, king] = round.targets;
+        const opened = { ...next };
+        delete opened[pinned];
+        return Boolean(next[pinned]) && !Chess.inCheck(next, 'b') && Chess.attacks(next, move.to, pinned)
+          && Chess.attacks(opened, move.to, king);
+      }
+      case 'skewer': {
+        const [king, behind] = round.targets;
+        const opened = { ...next };
+        delete opened[king];
+        return !Chess.attacks(next, move.to, behind) && Chess.attacks(next, move.to, king)
+          && Chess.attacks(opened, move.to, behind) && Chess.legalMoves(next, 'b').length > 0;
+      }
+      case 'discover': return move.from === round.start && Chess.attacks(next, round.line, Chess.kingSquare(next, 'b'));
       case 'promote': return Boolean(move.promotion) && (!round.check || Chess.inCheck(next, 'b'));
+      case 'breakthrough': return Boolean(move.promotion) && !Chess.attacked(next, move.to, 'b');
+      case 'stalemate': return !Chess.inCheck(next, 'b') && Chess.legalMoves(next, 'b').length === 0;
       case 'mate': return Chess.mate(next, 'b');
       default: return false;
     }
@@ -195,5 +276,20 @@ globalThis.QuestRules = (() => {
     return null;
   }
 
-  return { solves, trailRoute };
+  function plan(quest, round, board, move, turnsRemaining) {
+    if (solves(quest, round, board, move)) return { reply: null };
+    if (turnsRemaining < 2) return null;
+
+    const next = Chess.moveOn(board, move);
+    const replies = Chess.legalMoves(next, 'b');
+    if (!replies.length || !replies.every(reply => {
+      const after = Chess.moveOn(next, reply);
+      return Chess.legalMoves(after, 'w').some(finish => solves(quest, round, after, finish));
+    })) return null;
+
+    const reply = replies.find(candidate => candidate.captured) || replies[0];
+    return { reply };
+  }
+
+  return { solves, trailRoute, plan };
 })();
